@@ -21,6 +21,7 @@ class HomeScreen extends StatefulWidget {
     required this.onOpenFavourites,
     required this.onOpenSearch,
     required this.onOpenCategories,
+    required this.onOpenProfile,
     required this.onLogout,
   });
 
@@ -39,6 +40,7 @@ class HomeScreen extends StatefulWidget {
   final VoidCallback onOpenFavourites;
   final VoidCallback onOpenSearch;
   final VoidCallback onOpenCategories;
+  final VoidCallback onOpenProfile;
   final VoidCallback onLogout;
 
   @override
@@ -175,6 +177,16 @@ class _HomeScreenState extends State<HomeScreen> {
                     tooltip: 'Daily reminder',
                     onPressed: widget.onOpenReminder,
                     icon: const Icon(Icons.notifications_outlined),
+                    style: IconButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: AppTheme.deepNavy,
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  IconButton(
+                    tooltip: 'Profile',
+                    onPressed: widget.onOpenProfile,
+                    icon: const Icon(Icons.person_outline_rounded),
                     style: IconButton.styleFrom(
                       backgroundColor: Colors.white,
                       foregroundColor: AppTheme.deepNavy,

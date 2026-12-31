@@ -11,6 +11,7 @@ import 'screens/home_screen.dart';
 import 'screens/interests_screen.dart';
 import 'screens/laughter_yoga_screen.dart';
 import 'screens/login_screen.dart';
+import 'screens/profile_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/reminder_screen.dart';
 import 'screens/search_screen.dart';
@@ -41,6 +42,7 @@ enum _AppStage {
   favourites,
   search,
   categories,
+  profile,
 }
 
 class LaughLubApp extends StatefulWidget {
@@ -152,6 +154,7 @@ class _LaughLubAppState extends State<LaughLubApp> {
           onOpenFavourites: () => setState(() => _stage = _AppStage.favourites),
           onOpenSearch: () => setState(() => _stage = _AppStage.search),
           onOpenCategories: () => setState(() => _stage = _AppStage.categories),
+          onOpenProfile: () => setState(() => _stage = _AppStage.profile),
           onLogout: _logout,
         );
       case _AppStage.reminder:
@@ -255,6 +258,16 @@ class _LaughLubAppState extends State<LaughLubApp> {
               }
             });
           },
+        );
+      case _AppStage.profile:
+        body = ProfileScreen(
+          userName: _userName,
+          selectedInterests: _interests,
+          onEditInterests: _openInterestsEditor,
+          onOpenFavourites: () => setState(() => _stage = _AppStage.favourites),
+          onOpenStreak: () => setState(() => _stage = _AppStage.streak),
+          onLogout: _logout,
+          onBack: () => setState(() => _stage = _AppStage.home),
         );
     }
 
