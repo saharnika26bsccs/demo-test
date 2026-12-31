@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'screens/categories_screen.dart';
 import 'screens/comedy_clips_screen.dart';
 import 'screens/comics_screen.dart';
 import 'screens/daily_joke_screen.dart';
@@ -39,6 +40,7 @@ enum _AppStage {
   shareCards,
   favourites,
   search,
+  categories,
 }
 
 class LaughLubApp extends StatefulWidget {
@@ -149,6 +151,7 @@ class _LaughLubAppState extends State<LaughLubApp> {
           onOpenShareCards: () => setState(() => _stage = _AppStage.shareCards),
           onOpenFavourites: () => setState(() => _stage = _AppStage.favourites),
           onOpenSearch: () => setState(() => _stage = _AppStage.search),
+          onOpenCategories: () => setState(() => _stage = _AppStage.categories),
           onLogout: _logout,
         );
       case _AppStage.reminder:
@@ -221,6 +224,34 @@ class _LaughLubAppState extends State<LaughLubApp> {
                   _stage = _AppStage.comics;
                 case RecommendationType.clip:
                   _stage = _AppStage.comedyClips;
+              }
+            });
+          },
+        );
+      case _AppStage.categories:
+        body = CategoriesScreen(
+          onBack: () => setState(() => _stage = _AppStage.home),
+          onSelect: (target) {
+            setState(() {
+              switch (target) {
+                case AppCategoryTarget.dailyJoke:
+                  _stage = _AppStage.dailyJoke;
+                case AppCategoryTarget.comedyClips:
+                  _stage = _AppStage.comedyClips;
+                case AppCategoryTarget.shareCards:
+                  _stage = _AppStage.shareCards;
+                case AppCategoryTarget.funnyStories:
+                  _stage = _AppStage.funnyStories;
+                case AppCategoryTarget.comics:
+                  _stage = _AppStage.comics;
+                case AppCategoryTarget.favourites:
+                  _stage = _AppStage.favourites;
+                case AppCategoryTarget.yoga:
+                  _stage = _AppStage.yoga;
+                case AppCategoryTarget.reminder:
+                  _stage = _AppStage.reminder;
+                case AppCategoryTarget.streak:
+                  _stage = _AppStage.streak;
               }
             });
           },
