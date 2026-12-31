@@ -9,12 +9,14 @@ class HomeScreen extends StatefulWidget {
     required this.userName,
     required this.selectedInterests,
     required this.onEditInterests,
+    required this.onOpenDailyJoke,
     required this.onLogout,
   });
 
   final String userName;
   final List<String> selectedInterests;
   final VoidCallback onEditInterests;
+  final VoidCallback onOpenDailyJoke;
   final VoidCallback onLogout;
 
   @override
@@ -334,10 +336,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   _ActivityCard(
                     title: 'Laugh Break',
-                    subtitle: '2 min giggles',
+                    subtitle: 'Daily jokes',
                     icon: Icons.emoji_emotions_rounded,
                     color: AppTheme.sunnyYellow,
-                    onTap: () => setState(() => _jokeIndex = (_jokeIndex + 1) % _jokes.length),
+                    onTap: widget.onOpenDailyJoke,
                   ),
                   _ActivityCard(
                     title: 'Breathe Calm',

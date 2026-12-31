@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'screens/daily_joke_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/interests_screen.dart';
 import 'screens/login_screen.dart';
@@ -9,7 +10,7 @@ import 'services/auth_service.dart';
 import 'services/interests_service.dart';
 import 'theme/app_theme.dart';
 
-enum _AppStage { welcome, login, register, interests, home }
+enum _AppStage { welcome, login, register, interests, home, dailyJoke }
 
 class LaughLubApp extends StatefulWidget {
   const LaughLubApp({super.key});
@@ -108,7 +109,12 @@ class _LaughLubAppState extends State<LaughLubApp> {
           userName: _userName,
           selectedInterests: _interests,
           onEditInterests: _openInterestsEditor,
+          onOpenDailyJoke: () => setState(() => _stage = _AppStage.dailyJoke),
           onLogout: _logout,
+        );
+      case _AppStage.dailyJoke:
+        body = DailyJokeScreen(
+          onBack: () => setState(() => _stage = _AppStage.home),
         );
     }
 
