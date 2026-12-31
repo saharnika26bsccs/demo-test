@@ -19,6 +19,7 @@ class HomeScreen extends StatefulWidget {
     required this.onOpenYoga,
     required this.onOpenShareCards,
     required this.onOpenFavourites,
+    required this.onOpenSearch,
     required this.onLogout,
   });
 
@@ -35,6 +36,7 @@ class HomeScreen extends StatefulWidget {
   final VoidCallback onOpenYoga;
   final VoidCallback onOpenShareCards;
   final VoidCallback onOpenFavourites;
+  final VoidCallback onOpenSearch;
   final VoidCallback onLogout;
 
   @override
@@ -124,6 +126,16 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   const SizedBox(width: 8),
+                  IconButton(
+                    tooltip: 'Search',
+                    onPressed: widget.onOpenSearch,
+                    icon: const Icon(Icons.search_rounded),
+                    style: IconButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: AppTheme.deepNavy,
+                    ),
+                  ),
+                  const SizedBox(width: 6),
                   IconButton(
                     tooltip: 'Daily reminder',
                     onPressed: widget.onOpenReminder,

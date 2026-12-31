@@ -12,12 +12,14 @@ import 'screens/laughter_yoga_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/reminder_screen.dart';
+import 'screens/search_screen.dart';
 import 'screens/share_cards_screen.dart';
 import 'screens/streak_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'services/auth_service.dart';
 import 'services/interests_service.dart';
 import 'services/recommendation_service.dart';
+import 'services/search_service.dart';
 import 'theme/app_theme.dart';
 
 enum _AppStage {
@@ -36,6 +38,7 @@ enum _AppStage {
   yoga,
   shareCards,
   favourites,
+  search,
 }
 
 class LaughLubApp extends StatefulWidget {
@@ -145,6 +148,7 @@ class _LaughLubAppState extends State<LaughLubApp> {
           onOpenYoga: () => setState(() => _stage = _AppStage.yoga),
           onOpenShareCards: () => setState(() => _stage = _AppStage.shareCards),
           onOpenFavourites: () => setState(() => _stage = _AppStage.favourites),
+          onOpenSearch: () => setState(() => _stage = _AppStage.search),
           onLogout: _logout,
         );
       case _AppStage.reminder:
@@ -166,6 +170,24 @@ class _LaughLubAppState extends State<LaughLubApp> {
       case _AppStage.favourites:
         body = FavouritesScreen(
           onBack: () => setState(() => _stage = _AppStage.home),
+        );
+      case _AppStage.search:
+        body = SearchScreen(
+          onBack: () => setState(() => _stage = _AppStage.home),
+          onOpenItem: (type) {
+            setState(() {
+              switch (type) {
+                case SearchItemType.joke:
+                  _stage = _AppStage.dailyJoke;
+                case SearchItemType.story:
+                  _stage = _AppStage.funnyStories;
+                case SearchItemType.comic:
+                  _stage = _AppStage.comics;
+                case SearchItemType.video:
+                  _stage = _AppStage.comedyClips;
+              }
+            });
+          },
         );
       case _AppStage.dailyJoke:
         body = DailyJokeScreen(
