@@ -1,13 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'screens/home_screen.dart';
+import 'screens/interests_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'services/auth_service.dart';
+import 'services/interests_service.dart';
 import 'theme/app_theme.dart';
 
-enum _AppStage { welcome, login, register, home }
+enum _AppStage { welcome, login, register, interests, home }
 
 class LaughLubApp extends StatefulWidget {
   const LaughLubApp({super.key});
@@ -19,6 +21,7 @@ class LaughLubApp extends StatefulWidget {
 class _LaughLubAppState extends State<LaughLubApp> {
   _AppStage _stage = _AppStage.welcome;
   String _userName = 'Friend';
+  List<String> _interests = [];
 
   @override
   void initState() {
@@ -29,9 +32,12 @@ class _LaughLubAppState extends State<LaughLubApp> {
   Future<void> _restoreSession() async {
     final user = await AuthService.getCurrentUser();
     if (!mounted || user == null) return;
+    final saved = await InterestsService.load(user.name);
+    if (!mounted) return;
     setState(() {
       _userName = user.name;
-      _stage = _AppStage.home;
+      _interests = saved;
+      _stage = saved.isEmpty ? _AppStage.interests : _AppStage.home;
     });
   }
 
@@ -39,9 +45,21 @@ class _LaughLubAppState extends State<LaughLubApp> {
 
   void _goToRegister() => setState(() => _stage = _AppStage.register);
 
-  void _goToHome(String name) {
+  Future<void> _handleAuthSuccess(String name, {bool forceInterests = false}) async {
+    final saved = await InterestsService.load(name);
+    if (!mounted) return;
     setState(() {
       _userName = name;
+      _interests = saved;
+      _stage = (forceInterests || saved.isEmpty) ? _AppStage.interests : _AppStage.home;
+    });
+  }
+
+  void _openInterestsEditor() => setState(() => _stage = _AppStage.interests);
+
+  void _onInterestsSaved(List<String> chosen) {
+    setState(() {
+      _interests = chosen;
       _stage = _AppStage.home;
     });
   }
@@ -51,6 +69,7 @@ class _LaughLubAppState extends State<LaughLubApp> {
     if (!mounted) return;
     setState(() {
       _userName = 'Friend';
+      _interests = [];
       _stage = _AppStage.welcome;
     });
   }
@@ -64,22 +83,31 @@ class _LaughLubAppState extends State<LaughLubApp> {
       case _AppStage.welcome:
         body = WelcomeScreen(
           onGetStarted: _goToLogin,
-          onExploreAsGuest: () => _goToHome('Guest'),
+          onExploreAsGuest: () => _handleAuthSuccess('Guest'),
         );
       case _AppStage.login:
         body = LoginScreen(
-          onLoginSuccess: _goToHome,
+          onLoginSuccess: _handleAuthSuccess,
           onGoToRegister: _goToRegister,
           onBack: _goToWelcome,
         );
       case _AppStage.register:
         body = RegisterScreen(
-          onRegisterSuccess: _goToHome,
+          onRegisterSuccess: (name) => _handleAuthSuccess(name, forceInterests: true),
           onGoToLogin: _goToLogin,
+        );
+      case _AppStage.interests:
+        body = InterestsScreen(
+          userName: _userName,
+          initialSelection: _interests,
+          onContinue: _onInterestsSaved,
+          onBack: _interests.isNotEmpty ? () => setState(() => _stage = _AppStage.home) : null,
         );
       case _AppStage.home:
         body = HomeScreen(
           userName: _userName,
+          selectedInterests: _interests,
+          onEditInterests: _openInterestsEditor,
           onLogout: _logout,
         );
     }

@@ -1,15 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import 'interests_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
     super.key,
     required this.userName,
+    required this.selectedInterests,
+    required this.onEditInterests,
     required this.onLogout,
   });
 
   final String userName;
+  final List<String> selectedInterests;
+  final VoidCallback onEditInterests;
   final VoidCallback onLogout;
 
   @override
@@ -254,6 +259,62 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 26),
 
               // Quick Activities
+              Row(
+                children: [
+                  const Text(
+                    'Your Humour Feed',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                      color: AppTheme.deepNavy,
+                    ),
+                  ),
+                  const Spacer(),
+                  TextButton.icon(
+                    onPressed: widget.onEditInterests,
+                    icon: const Icon(Icons.tune_rounded, size: 18),
+                    label: const Text('Edit'),
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppTheme.coralPink,
+                    ),
+                  ),
+                ],
+              ),
+              if (widget.selectedInterests.isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: InterestsScreen.categories
+                      .where((c) => widget.selectedInterests.contains(c.id))
+                      .map(
+                        (cat) => Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                          decoration: BoxDecoration(
+                            color: cat.color.withValues(alpha: 0.18),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(cat.icon, size: 16, color: cat.color),
+                              const SizedBox(width: 6),
+                              Text(
+                                cat.label,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppTheme.deepNavy,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      )
+                      .toList(),
+                ),
+                const SizedBox(height: 20),
+              ],
               const Text(
                 'Well-being Boosters',
                 style: TextStyle(
