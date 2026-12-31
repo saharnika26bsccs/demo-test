@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'screens/categories_screen.dart';
 import 'screens/comedy_clips_screen.dart';
 import 'screens/comics_screen.dart';
+import 'screens/daily_challenges_screen.dart';
 import 'screens/daily_joke_screen.dart';
 import 'screens/favourites_screen.dart';
 import 'screens/for_you_screen.dart';
@@ -43,6 +44,7 @@ enum _AppStage {
   search,
   categories,
   profile,
+  challenges,
 }
 
 class LaughLubApp extends StatefulWidget {
@@ -155,6 +157,7 @@ class _LaughLubAppState extends State<LaughLubApp> {
           onOpenSearch: () => setState(() => _stage = _AppStage.search),
           onOpenCategories: () => setState(() => _stage = _AppStage.categories),
           onOpenProfile: () => setState(() => _stage = _AppStage.profile),
+          onOpenChallenges: () => setState(() => _stage = _AppStage.challenges),
           onLogout: _logout,
         );
       case _AppStage.reminder:
@@ -268,6 +271,24 @@ class _LaughLubAppState extends State<LaughLubApp> {
           onOpenStreak: () => setState(() => _stage = _AppStage.streak),
           onLogout: _logout,
           onBack: () => setState(() => _stage = _AppStage.home),
+        );
+      case _AppStage.challenges:
+        body = DailyChallengesScreen(
+          onBack: () => setState(() => _stage = _AppStage.home),
+          onOpenTarget: (target) {
+            setState(() {
+              switch (target) {
+                case ChallengeTarget.dailyJoke:
+                  _stage = _AppStage.dailyJoke;
+                case ChallengeTarget.funnyStories:
+                  _stage = _AppStage.funnyStories;
+                case ChallengeTarget.yoga:
+                  _stage = _AppStage.yoga;
+                case ChallengeTarget.shareCards:
+                  _stage = _AppStage.shareCards;
+              }
+            });
+          },
         );
     }
 

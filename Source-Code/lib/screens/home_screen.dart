@@ -22,6 +22,7 @@ class HomeScreen extends StatefulWidget {
     required this.onOpenSearch,
     required this.onOpenCategories,
     required this.onOpenProfile,
+    required this.onOpenChallenges,
     required this.onLogout,
   });
 
@@ -41,6 +42,7 @@ class HomeScreen extends StatefulWidget {
   final VoidCallback onOpenSearch;
   final VoidCallback onOpenCategories;
   final VoidCallback onOpenProfile;
+  final VoidCallback onOpenChallenges;
   final VoidCallback onLogout;
 
   @override
@@ -689,6 +691,51 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             Text(
                               'Clean Jokes, Stories & Relaxing Activities',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(Icons.arrow_forward_rounded, color: Colors.white),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              InkWell(
+                borderRadius: BorderRadius.circular(24),
+                onTap: widget.onOpenChallenges,
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFFFF9F1C), AppTheme.coralPink],
+                    ),
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: const Row(
+                    children: [
+                      Icon(Icons.emoji_events_rounded, color: Colors.white, size: 34),
+                      SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Daily Challenges',
+                              style: TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w900,
+                                color: Colors.white,
+                              ),
+                            ),
+                            Text(
+                              'Complete fun daily goals & earn points',
                               style: TextStyle(
                                 fontSize: 12,
                                 color: Colors.white,
