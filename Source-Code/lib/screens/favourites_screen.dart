@@ -19,6 +19,10 @@ class FavouritesScreen extends StatefulWidget {
 class _FavouritesScreenState extends State<FavouritesScreen> {
   List<FavouriteCard> _items = [];
   bool _loading = true;
+  String _selectedCategory = 'All';
+  final _searchController = TextEditingController();
+
+  static const _categories = ['All', 'Joke', 'Comic', 'Video', 'Quote'];
 
   static const _palettes = <List<Color>>[
     [AppTheme.coralPink, Color(0xFFFF9F68)],
@@ -26,6 +30,12 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
     [AppTheme.berryPurple, Color(0xFFFF6B8B)],
     [AppTheme.sunnyYellow, Color(0xFFFF9F1C)],
   ];
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -103,21 +113,20 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                Row(
-                  children: ['Joke', 'Quote'].map((k) {
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: ['Joke', 'Comic', 'Video', 'Quote'].map((k) {
                     final selected = kind == k;
-                    return Padding(
-                      padding: const EdgeInsets.only(right: 10),
-                      child: ChoiceChip(
-                        label: Text(k),
-                        selected: selected,
-                        onSelected: (_) => setModalState(() => kind = k),
-                        selectedColor: AppTheme.coralPink,
-                        backgroundColor: Colors.white,
-                        labelStyle: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: selected ? Colors.white : AppTheme.deepNavy,
-                        ),
+                    return ChoiceChip(
+                      label: Text(k),
+                      selected: selected,
+                      onSelected: (_) => setModalState(() => kind = k),
+                      selectedColor: AppTheme.coralPink,
+                      backgroundColor: Colors.white,
+                      labelStyle: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: selected ? Colors.white : AppTheme.deepNavy,
                       ),
                     );
                   }).toList(),
@@ -223,7 +232,7 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
                         ),
                       ),
                       Text(
-                        'Your saved joke & quote cards',
+                        'Save jokes, comics, videos & quotes',
                         style: TextStyle(fontSize: 13, color: Color(0xFF5C6078)),
                       ),
                     ],
@@ -231,27 +240,83 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
                 ],
               ),
             ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+              child: TextField(
+                controller: _searchController,
+                onChanged: (_) => setState(() {}),
+                decoration: const InputDecoration(
+                  hintText: 'Search by keyword...',
+                  prefixIcon: Icon(Icons.search_rounded, color: AppTheme.coralPink),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              height: 42,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                itemCount: _categories.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 8),
+                itemBuilder: (context, index) {
+                  final cat = _categories[index];
+                  final selected = cat == _selectedCategory;
+                  return ChoiceChip(
+                    label: Text(cat),
+                    selected: selected,
+                    onSelected: (_) => setState(() => _selectedCategory = cat),
+                    selectedColor: AppTheme.coralPink,
+                    backgroundColor: Colors.white,
+                    labelStyle: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: selected ? Colors.white : AppTheme.deepNavy,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                      side: BorderSide.none,
+                    ),
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 8),
             Expanded(
               child: _loading
                   ? const Center(child: CircularProgressIndicator())
-                  : _items.isEmpty
-                      ? const Center(
-                          child: Text(
-                            'No favourites yet.\nTap "New Card" to save one!',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 15,
-                              color: Color(0xFF5C6078),
-                              fontWeight: FontWeight.w600,
+                  : Builder(
+                      builder: (context) {
+                        final query = _searchController.text.trim().toLowerCase();
+                        final filtered = _items.where((c) {
+                          final matchesCat =
+                              _selectedCategory == 'All' || c.kind == _selectedCategory;
+                          final matchesQuery = query.isEmpty ||
+                              c.text.toLowerCase().contains(query) ||
+                              c.kind.toLowerCase().contains(query) ||
+                              c.author.toLowerCase().contains(query);
+                          return matchesCat && matchesQuery;
+                        }).toList();
+
+                        if (filtered.isEmpty) {
+                          return const Center(
+                            child: Text(
+                              'No matching favourites found.\nTry another keyword or add a new card!',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 15,
+                                color: Color(0xFF5C6078),
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
-                          ),
-                        )
-                      : ListView.separated(
+                          );
+                        }
+
+                        return ListView.separated(
                           padding: const EdgeInsets.fromLTRB(20, 6, 20, 96),
-                          itemCount: _items.length,
+                          itemCount: filtered.length,
                           separatorBuilder: (_, __) => const SizedBox(height: 14),
                           itemBuilder: (context, index) {
-                            final card = _items[index];
+                            final card = filtered[index];
                             final colors = _palettes[card.colorIndex % _palettes.length];
                             return Container(
                               padding: const EdgeInsets.all(20),
@@ -328,7 +393,9 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
                               ),
                             );
                           },
-                        ),
+                        );
+                      },
+                    ),
             ),
           ],
         ),
