@@ -3,9 +3,13 @@ import 'package:material_ui/material_ui.dart';
 import 'screens/categories_screen.dart';
 import 'screens/comedy_clips_screen.dart';
 import 'screens/comics_screen.dart';
+import 'screens/community_screen.dart';
+import 'screens/content_filter_screen.dart';
 import 'screens/daily_challenges_screen.dart';
 import 'screens/daily_joke_screen.dart';
+import 'screens/dashboard_screen.dart';
 import 'screens/favourites_screen.dart';
+import 'screens/feedback_screen.dart';
 import 'screens/for_you_screen.dart';
 import 'screens/funny_stories_screen.dart';
 import 'screens/home_screen.dart';
@@ -15,7 +19,9 @@ import 'screens/login_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/reminder_screen.dart';
+import 'screens/rewards_screen.dart';
 import 'screens/search_screen.dart';
+import 'screens/settings_screen.dart';
 import 'screens/share_cards_screen.dart';
 import 'screens/streak_screen.dart';
 import 'screens/welcome_screen.dart';
@@ -45,6 +51,12 @@ enum _AppStage {
   categories,
   profile,
   challenges,
+  rewards,
+  feedback,
+  contentFilter,
+  community,
+  settings,
+  dashboard,
 }
 
 class LaughLubApp extends StatefulWidget {
@@ -158,6 +170,12 @@ class _LaughLubAppState extends State<LaughLubApp> {
           onOpenCategories: () => setState(() => _stage = _AppStage.categories),
           onOpenProfile: () => setState(() => _stage = _AppStage.profile),
           onOpenChallenges: () => setState(() => _stage = _AppStage.challenges),
+          onOpenRewards: () => setState(() => _stage = _AppStage.rewards),
+          onOpenFeedback: () => setState(() => _stage = _AppStage.feedback),
+          onOpenContentFilter: () => setState(() => _stage = _AppStage.contentFilter),
+          onOpenCommunity: () => setState(() => _stage = _AppStage.community),
+          onOpenSettings: () => setState(() => _stage = _AppStage.settings),
+          onOpenDashboard: () => setState(() => _stage = _AppStage.dashboard),
           onLogout: _logout,
         );
       case _AppStage.reminder:
@@ -290,7 +308,57 @@ class _LaughLubAppState extends State<LaughLubApp> {
             });
           },
         );
+      case _AppStage.rewards:
+        body = RewardsScreen(
+          onBack: () => setState(() => _stage = _AppStage.home),
+        );
+      case _AppStage.feedback:
+        body = FeedbackScreen(
+          onBack: () => setState(() => _stage = _AppStage.home),
+        );
+      case _AppStage.contentFilter:
+        body = ContentFilterScreen(
+          onBack: () => setState(() => _stage = _AppStage.home),
+        );
+      case _AppStage.community:
+        body = CommunityScreen(
+          userName: _userName,
+          onBack: () => setState(() => _stage = _AppStage.home),
+        );
+      case _AppStage.settings:
+        body = SettingsScreen(
+          onOpenReminder: () => setState(() => _stage = _AppStage.reminder),
+          onOpenInterests: _openInterestsEditor,
+          onOpenContentFilter: () => setState(() => _stage = _AppStage.contentFilter),
+          onLogout: _logout,
+          onBack: () => setState(() => _stage = _AppStage.home),
+        );
+      case _AppStage.dashboard:
+        body = DashboardScreen(
+          userName: _userName,
+          onOpenDailyJoke: () => setState(() => _stage = _AppStage.dailyJoke),
+          onOpenStories: () => setState(() => _stage = _AppStage.funnyStories),
+          onOpenComics: () => setState(() => _stage = _AppStage.comics),
+          onOpenClips: () => setState(() => _stage = _AppStage.comedyClips),
+          onOpenStreak: () => setState(() => _stage = _AppStage.streak),
+          onOpenYoga: () => setState(() => _stage = _AppStage.yoga),
+          onBack: () => setState(() => _stage = _AppStage.home),
+        );
     }
+
+    final showBottomNav = _stage != _AppStage.welcome &&
+        _stage != _AppStage.login &&
+        _stage != _AppStage.register &&
+        _stage != _AppStage.interests;
+
+    final navIndex = switch (_stage) {
+      _AppStage.home => 0,
+      _AppStage.dashboard => 1,
+      _AppStage.search => 2,
+      _AppStage.community => 3,
+      _AppStage.profile => 4,
+      _ => 0,
+    };
 
     return MaterialApp(
       title: 'LaughLub',
@@ -298,7 +366,59 @@ class _LaughLubAppState extends State<LaughLubApp> {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.light,
-      home: body,
+      home: showBottomNav
+          ? Scaffold(
+              body: body,
+              bottomNavigationBar: NavigationBar(
+                selectedIndex: navIndex,
+                backgroundColor: Colors.white,
+                indicatorColor: AppTheme.coralPink.withValues(alpha: 0.18),
+                onDestinationSelected: (index) {
+                  setState(() {
+                    switch (index) {
+                      case 0:
+                        _stage = _AppStage.home;
+                      case 1:
+                        _stage = _AppStage.dashboard;
+                      case 2:
+                        _stage = _AppStage.search;
+                      case 3:
+                        _stage = _AppStage.community;
+                      case 4:
+                        _stage = _AppStage.profile;
+                    }
+                  });
+                },
+                destinations: const [
+                  NavigationDestination(
+                    icon: Icon(Icons.home_outlined),
+                    selectedIcon: Icon(Icons.home_rounded, color: AppTheme.coralPink),
+                    label: 'Home',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.dashboard_outlined),
+                    selectedIcon: Icon(Icons.dashboard_rounded, color: AppTheme.coralPink),
+                    label: 'Dashboard',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.search_rounded),
+                    selectedIcon: Icon(Icons.search_rounded, color: AppTheme.coralPink),
+                    label: 'Search',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.groups_outlined),
+                    selectedIcon: Icon(Icons.groups_rounded, color: AppTheme.coralPink),
+                    label: 'Community',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.person_outline_rounded),
+                    selectedIcon: Icon(Icons.person_rounded, color: AppTheme.coralPink),
+                    label: 'Profile',
+                  ),
+                ],
+              ),
+            )
+          : body,
     );
   }
 }
