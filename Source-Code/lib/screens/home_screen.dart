@@ -15,6 +15,7 @@ class HomeScreen extends StatefulWidget {
     required this.onOpenComedyClips,
     required this.onOpenForYou,
     required this.onOpenReminder,
+    required this.onOpenStreak,
     required this.onLogout,
   });
 
@@ -27,6 +28,7 @@ class HomeScreen extends StatefulWidget {
   final VoidCallback onOpenComedyClips;
   final VoidCallback onOpenForYou;
   final VoidCallback onOpenReminder;
+  final VoidCallback onOpenStreak;
   final VoidCallback onLogout;
 
   @override
@@ -88,27 +90,31 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                   ),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: AppTheme.sunnyYellow.withValues(alpha: 0.35),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: const Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.local_fire_department_rounded,
-                            color: Color(0xFFE85D04), size: 18),
-                        SizedBox(width: 4),
-                        Text(
-                          '5 days',
-                          style: TextStyle(
-                            fontWeight: FontWeight.w800,
-                            color: AppTheme.deepNavy,
-                            fontSize: 13,
+                  InkWell(
+                    borderRadius: BorderRadius.circular(20),
+                    onTap: widget.onOpenStreak,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: AppTheme.sunnyYellow.withValues(alpha: 0.35),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.local_fire_department_rounded,
+                              color: Color(0xFFE85D04), size: 18),
+                          SizedBox(width: 4),
+                          Text(
+                            'Streak',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w800,
+                              color: AppTheme.deepNavy,
+                              fontSize: 13,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                   const SizedBox(width: 8),
