@@ -1,0 +1,385 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../theme/app_theme.dart';
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({
+    super.key,
+    required this.userName,
+    required this.onLogout,
+  });
+
+  final String userName;
+  final VoidCallback onLogout;
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int _selectedMood = 1;
+  int _jokeIndex = 0;
+
+  static const _moods = [
+    (label: 'Awesome', icon: Icons.sentiment_very_satisfied_rounded, color: AppTheme.sunnyYellow),
+    (label: 'Happy', icon: Icons.sentiment_satisfied_alt_rounded, color: AppTheme.mintTeal),
+    (label: 'Calm', icon: Icons.spa_rounded, color: AppTheme.skyBlue),
+    (label: 'Meh', icon: Icons.sentiment_neutral_rounded, color: Color(0xFFB5A8D5)),
+    (label: 'Stressed', icon: Icons.sentiment_dissatisfied_rounded, color: AppTheme.coralPink),
+  ];
+
+  static const _jokes = [
+    "Why don't scientists trust atoms? Because they make up everything!",
+    "What do you call a fake noodle? An impasta!",
+    "Why did the scarecrow win an award? Because he was outstanding in his field!",
+    "You're doing better than you think. Take a breath and smile today!",
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppTheme.warmCream,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Greeting header
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Hi, ${widget.userName}!',
+                          style: const TextStyle(
+                            fontSize: 28,
+                            fontWeight: FontWeight.w900,
+                            color: AppTheme.deepNavy,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        const Text(
+                          'Ready for a dose of good vibes?',
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Color(0xFF5C6078),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: AppTheme.sunnyYellow.withValues(alpha: 0.35),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.local_fire_department_rounded,
+                            color: Color(0xFFE85D04), size: 18),
+                        SizedBox(width: 4),
+                        Text(
+                          '5 days',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w800,
+                            color: AppTheme.deepNavy,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton(
+                    tooltip: 'Sign out',
+                    onPressed: widget.onLogout,
+                    icon: const Icon(Icons.logout_rounded),
+                    style: IconButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: AppTheme.deepNavy,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 22),
+
+              // Daily Dose of Joy hero card
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(22),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [AppTheme.coralPink, Color(0xFFFF9F68)],
+                  ),
+                  borderRadius: BorderRadius.circular(28),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppTheme.coralPink.withValues(alpha: 0.32),
+                      blurRadius: 20,
+                      offset: const Offset(0, 10),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.25),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 14),
+                              SizedBox(width: 4),
+                              Text(
+                                'Daily Dose of Joy',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Spacer(),
+                        IconButton(
+                          onPressed: () {
+                            setState(() {
+                              _jokeIndex = (_jokeIndex + 1) % _jokes.length;
+                            });
+                          },
+                          icon: const Icon(Icons.refresh_rounded, color: Colors.white),
+                          tooltip: 'Next laugh',
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      _jokes[_jokeIndex],
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 24),
+
+              // Mood check-in
+              const Text(
+                'How are you feeling?',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                  color: AppTheme.deepNavy,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: List.generate(_moods.length, (i) {
+                  final mood = _moods[i];
+                  final selected = i == _selectedMood;
+                  return Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(20),
+                        onTap: () {
+                          setState(() => _selectedMood = i);
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text('Mood logged: ${mood.label}'),
+                              behavior: SnackBarBehavior.floating,
+                              duration: const Duration(seconds: 1),
+                            ),
+                          );
+                        },
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          decoration: BoxDecoration(
+                            color: selected ? mood.color : Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                            boxShadow: selected
+                                ? [
+                                    BoxShadow(
+                                      color: mood.color.withValues(alpha: 0.35),
+                                      blurRadius: 12,
+                                      offset: const Offset(0, 6),
+                                    ),
+                                  ]
+                                : null,
+                          ),
+                          child: Column(
+                            children: [
+                              Icon(
+                                mood.icon,
+                                size: 30,
+                                color: selected ? Colors.white : mood.color,
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                mood.label,
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: selected ? Colors.white : AppTheme.deepNavy,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                }),
+              ),
+              const SizedBox(height: 26),
+
+              // Quick Activities
+              const Text(
+                'Well-being Boosters',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                  color: AppTheme.deepNavy,
+                ),
+              ),
+              const SizedBox(height: 12),
+              GridView.count(
+                crossAxisCount: 2,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                crossAxisSpacing: 14,
+                mainAxisSpacing: 14,
+                childAspectRatio: 1.15,
+                children: [
+                  _ActivityCard(
+                    title: 'Laugh Break',
+                    subtitle: '2 min giggles',
+                    icon: Icons.emoji_emotions_rounded,
+                    color: AppTheme.sunnyYellow,
+                    onTap: () => setState(() => _jokeIndex = (_jokeIndex + 1) % _jokes.length),
+                  ),
+                  _ActivityCard(
+                    title: 'Breathe Calm',
+                    subtitle: '4-4-4 rhythm',
+                    icon: Icons.air_rounded,
+                    color: AppTheme.skyBlue,
+                    onTap: () => _showMessage(context, 'Inhale 4s, hold 4s, exhale 4s.'),
+                  ),
+                  _ActivityCard(
+                    title: 'Gratitude Note',
+                    subtitle: '3 good things',
+                    icon: Icons.favorite_rounded,
+                    color: AppTheme.coralPink,
+                    onTap: () => _showMessage(context, 'Write down one thing that made you smile!'),
+                  ),
+                  _ActivityCard(
+                    title: 'Mindful Music',
+                    subtitle: 'Happy beats',
+                    icon: Icons.music_note_rounded,
+                    color: AppTheme.mintTeal,
+                    onTap: () => _showMessage(context, 'Cheerful playlist coming soon!'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showMessage(BuildContext context, String text) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(text), behavior: SnackBarBehavior.floating),
+    );
+  }
+}
+
+class _ActivityCard extends StatelessWidget {
+  const _ActivityCard({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.color,
+    required this.onTap,
+  });
+
+  final String title;
+  final String subtitle;
+  final IconData icon;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(24),
+      child: Container(
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: [
+            BoxShadow(
+              color: color.withValues(alpha: 0.16),
+              blurRadius: 16,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Icon(icon, color: color, size: 26),
+            ),
+            const Spacer(),
+            Text(
+              title,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+                color: AppTheme.deepNavy,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              subtitle,
+              style: const TextStyle(
+                fontSize: 12,
+                color: Color(0xFF7B7F94),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
