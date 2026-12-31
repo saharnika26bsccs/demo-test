@@ -64,6 +64,39 @@ class _HomeScreenState extends State<HomeScreen> {
     "You're doing better than you think. Take a breath and smile today!",
   ];
 
+  static const _moodSuggestions = [
+    (
+      message: 'Keep that awesome energy shining!',
+      joke: 'Daily Joke: Classic one-liners',
+      story: 'Funny Story: Reply-All Regret',
+      activity: 'Laughter Yoga: Milkshake Laugh',
+    ),
+    (
+      message: 'Let’s double your happy vibes!',
+      joke: 'Daily Joke: Food & animal puns',
+      story: 'Funny Story: The Cat Who Joined a Video Call',
+      activity: 'Laughter Yoga: Silent Giggle',
+    ),
+    (
+      message: 'Peaceful and light—enjoy a gentle smile.',
+      joke: 'Daily Joke: Soft nature riddles',
+      story: 'Funny Story: The Overconfident Squirrel',
+      activity: 'Laughter Yoga: Gratitude Smile',
+    ),
+    (
+      message: 'A little giggle can turn the whole day around!',
+      joke: 'Daily Joke: Quick pick-me-up joke',
+      story: 'Funny Story: The Great Laundry Sock Mystery',
+      activity: 'Laughter Yoga: Belly Laugh Breath',
+    ),
+    (
+      message: 'Take a deep breath—you’ve got this.',
+      joke: 'Daily Joke: Light, stress-free pun',
+      story: 'Funny Story: The Wrong Gate Adventure',
+      activity: 'Laughter Yoga: 4-4-4 Calm Breath',
+    ),
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -304,7 +337,67 @@ class _HomeScreenState extends State<HomeScreen> {
                   );
                 }),
               ),
-              const SizedBox(height: 26),
+              const SizedBox(height: 14),
+              Builder(
+                builder: (context) {
+                  final suggestion = _moodSuggestions[_selectedMood];
+                  final activeMood = _moods[_selectedMood];
+                  return Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(22),
+                      border: Border.all(
+                        color: activeMood.color.withValues(alpha: 0.45),
+                        width: 1.5,
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          suggestion.message,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w800,
+                            color: AppTheme.deepNavy,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            ActionChip(
+                              avatar: const Icon(Icons.emoji_emotions_rounded,
+                                  size: 16, color: AppTheme.sunnyYellow),
+                              label: Text(suggestion.joke,
+                                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                              onPressed: widget.onOpenDailyJoke,
+                            ),
+                            ActionChip(
+                              avatar: const Icon(Icons.menu_book_rounded,
+                                  size: 16, color: AppTheme.skyBlue),
+                              label: Text(suggestion.story,
+                                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                              onPressed: widget.onOpenFunnyStories,
+                            ),
+                            ActionChip(
+                              avatar: const Icon(Icons.self_improvement_rounded,
+                                  size: 16, color: AppTheme.mintTeal),
+                              label: Text(suggestion.activity,
+                                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                              onPressed: widget.onOpenYoga,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+              const SizedBox(height: 22),
 
               // Quick Activities
               Row(
