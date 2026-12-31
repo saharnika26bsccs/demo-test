@@ -9,6 +9,7 @@ import 'screens/home_screen.dart';
 import 'screens/interests_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/register_screen.dart';
+import 'screens/reminder_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'services/auth_service.dart';
 import 'services/interests_service.dart';
@@ -26,6 +27,7 @@ enum _AppStage {
   comics,
   comedyClips,
   forYou,
+  reminder,
 }
 
 class LaughLubApp extends StatefulWidget {
@@ -130,7 +132,12 @@ class _LaughLubAppState extends State<LaughLubApp> {
           onOpenComics: () => setState(() => _stage = _AppStage.comics),
           onOpenComedyClips: () => setState(() => _stage = _AppStage.comedyClips),
           onOpenForYou: () => setState(() => _stage = _AppStage.forYou),
+          onOpenReminder: () => setState(() => _stage = _AppStage.reminder),
           onLogout: _logout,
+        );
+      case _AppStage.reminder:
+        body = ReminderScreen(
+          onBack: () => setState(() => _stage = _AppStage.home),
         );
       case _AppStage.dailyJoke:
         body = DailyJokeScreen(

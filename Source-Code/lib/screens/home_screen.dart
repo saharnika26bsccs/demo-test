@@ -14,6 +14,7 @@ class HomeScreen extends StatefulWidget {
     required this.onOpenComics,
     required this.onOpenComedyClips,
     required this.onOpenForYou,
+    required this.onOpenReminder,
     required this.onLogout,
   });
 
@@ -25,6 +26,7 @@ class HomeScreen extends StatefulWidget {
   final VoidCallback onOpenComics;
   final VoidCallback onOpenComedyClips;
   final VoidCallback onOpenForYou;
+  final VoidCallback onOpenReminder;
   final VoidCallback onLogout;
 
   @override
@@ -110,6 +112,16 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   const SizedBox(width: 8),
+                  IconButton(
+                    tooltip: 'Daily reminder',
+                    onPressed: widget.onOpenReminder,
+                    icon: const Icon(Icons.notifications_outlined),
+                    style: IconButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: AppTheme.deepNavy,
+                    ),
+                  ),
+                  const SizedBox(width: 6),
                   IconButton(
                     tooltip: 'Sign out',
                     onPressed: widget.onLogout,
