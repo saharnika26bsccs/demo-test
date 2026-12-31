@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'screens/comedy_clips_screen.dart';
 import 'screens/comics_screen.dart';
 import 'screens/daily_joke_screen.dart';
+import 'screens/for_you_screen.dart';
 import 'screens/funny_stories_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/interests_screen.dart';
@@ -11,9 +12,21 @@ import 'screens/register_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'services/auth_service.dart';
 import 'services/interests_service.dart';
+import 'services/recommendation_service.dart';
 import 'theme/app_theme.dart';
 
-enum _AppStage { welcome, login, register, interests, home, dailyJoke, funnyStories, comics, comedyClips }
+enum _AppStage {
+  welcome,
+  login,
+  register,
+  interests,
+  home,
+  dailyJoke,
+  funnyStories,
+  comics,
+  comedyClips,
+  forYou,
+}
 
 class LaughLubApp extends StatefulWidget {
   const LaughLubApp({super.key});
@@ -116,6 +129,7 @@ class _LaughLubAppState extends State<LaughLubApp> {
           onOpenFunnyStories: () => setState(() => _stage = _AppStage.funnyStories),
           onOpenComics: () => setState(() => _stage = _AppStage.comics),
           onOpenComedyClips: () => setState(() => _stage = _AppStage.comedyClips),
+          onOpenForYou: () => setState(() => _stage = _AppStage.forYou),
           onLogout: _logout,
         );
       case _AppStage.dailyJoke:
@@ -133,6 +147,26 @@ class _LaughLubAppState extends State<LaughLubApp> {
       case _AppStage.comedyClips:
         body = ComedyClipsScreen(
           onBack: () => setState(() => _stage = _AppStage.home),
+        );
+      case _AppStage.forYou:
+        body = ForYouScreen(
+          selectedInterests: _interests,
+          onEditInterests: _openInterestsEditor,
+          onBack: () => setState(() => _stage = _AppStage.home),
+          onOpenItem: (type) {
+            setState(() {
+              switch (type) {
+                case RecommendationType.joke:
+                  _stage = _AppStage.dailyJoke;
+                case RecommendationType.story:
+                  _stage = _AppStage.funnyStories;
+                case RecommendationType.comic:
+                  _stage = _AppStage.comics;
+                case RecommendationType.clip:
+                  _stage = _AppStage.comedyClips;
+              }
+            });
+          },
         );
     }
 

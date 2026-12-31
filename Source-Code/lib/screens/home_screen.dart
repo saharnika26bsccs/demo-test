@@ -13,6 +13,7 @@ class HomeScreen extends StatefulWidget {
     required this.onOpenFunnyStories,
     required this.onOpenComics,
     required this.onOpenComedyClips,
+    required this.onOpenForYou,
     required this.onLogout,
   });
 
@@ -23,6 +24,7 @@ class HomeScreen extends StatefulWidget {
   final VoidCallback onOpenFunnyStories;
   final VoidCallback onOpenComics;
   final VoidCallback onOpenComedyClips;
+  final VoidCallback onOpenForYou;
   final VoidCallback onLogout;
 
   @override
@@ -278,6 +280,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   const Spacer(),
+                  TextButton.icon(
+                    onPressed: widget.onOpenForYou,
+                    icon: const Icon(Icons.auto_awesome_rounded, size: 18),
+                    label: const Text('For You'),
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppTheme.berryPurple,
+                    ),
+                  ),
                   TextButton.icon(
                     onPressed: widget.onEditInterests,
                     icon: const Icon(Icons.tune_rounded, size: 18),
