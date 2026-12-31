@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'screens/comedy_clips_screen.dart';
+import 'screens/comics_screen.dart';
 import 'screens/daily_joke_screen.dart';
 import 'screens/funny_stories_screen.dart';
 import 'screens/home_screen.dart';
@@ -11,7 +13,7 @@ import 'services/auth_service.dart';
 import 'services/interests_service.dart';
 import 'theme/app_theme.dart';
 
-enum _AppStage { welcome, login, register, interests, home, dailyJoke, funnyStories }
+enum _AppStage { welcome, login, register, interests, home, dailyJoke, funnyStories, comics, comedyClips }
 
 class LaughLubApp extends StatefulWidget {
   const LaughLubApp({super.key});
@@ -112,6 +114,8 @@ class _LaughLubAppState extends State<LaughLubApp> {
           onEditInterests: _openInterestsEditor,
           onOpenDailyJoke: () => setState(() => _stage = _AppStage.dailyJoke),
           onOpenFunnyStories: () => setState(() => _stage = _AppStage.funnyStories),
+          onOpenComics: () => setState(() => _stage = _AppStage.comics),
+          onOpenComedyClips: () => setState(() => _stage = _AppStage.comedyClips),
           onLogout: _logout,
         );
       case _AppStage.dailyJoke:
@@ -120,6 +124,14 @@ class _LaughLubAppState extends State<LaughLubApp> {
         );
       case _AppStage.funnyStories:
         body = FunnyStoriesScreen(
+          onBack: () => setState(() => _stage = _AppStage.home),
+        );
+      case _AppStage.comics:
+        body = ComicsScreen(
+          onBack: () => setState(() => _stage = _AppStage.home),
+        );
+      case _AppStage.comedyClips:
+        body = ComedyClipsScreen(
           onBack: () => setState(() => _stage = _AppStage.home),
         );
     }

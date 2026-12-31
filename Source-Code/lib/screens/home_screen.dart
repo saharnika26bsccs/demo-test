@@ -11,6 +11,8 @@ class HomeScreen extends StatefulWidget {
     required this.onEditInterests,
     required this.onOpenDailyJoke,
     required this.onOpenFunnyStories,
+    required this.onOpenComics,
+    required this.onOpenComedyClips,
     required this.onLogout,
   });
 
@@ -19,6 +21,8 @@ class HomeScreen extends StatefulWidget {
   final VoidCallback onEditInterests;
   final VoidCallback onOpenDailyJoke;
   final VoidCallback onOpenFunnyStories;
+  final VoidCallback onOpenComics;
+  final VoidCallback onOpenComedyClips;
   final VoidCallback onLogout;
 
   @override
@@ -351,18 +355,18 @@ class _HomeScreenState extends State<HomeScreen> {
                     onTap: widget.onOpenFunnyStories,
                   ),
                   _ActivityCard(
-                    title: 'Gratitude Note',
-                    subtitle: '3 good things',
-                    icon: Icons.favorite_rounded,
-                    color: AppTheme.coralPink,
-                    onTap: () => _showMessage(context, 'Write down one thing that made you smile!'),
+                    title: 'Comics',
+                    subtitle: 'Mini strips',
+                    icon: Icons.auto_stories_rounded,
+                    color: AppTheme.berryPurple,
+                    onTap: widget.onOpenComics,
                   ),
                   _ActivityCard(
-                    title: 'Mindful Music',
-                    subtitle: 'Happy beats',
-                    icon: Icons.music_note_rounded,
+                    title: 'Comedy Clips',
+                    subtitle: 'Short videos',
+                    icon: Icons.play_circle_fill_rounded,
                     color: AppTheme.mintTeal,
-                    onTap: () => _showMessage(context, 'Cheerful playlist coming soon!'),
+                    onTap: widget.onOpenComedyClips,
                   ),
                 ],
               ),
