@@ -1,15 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({
     super.key,
     required this.onLoginSuccess,
+    required this.onGoToRegister,
     required this.onBack,
   });
 
   final ValueChanged<String> onLoginSuccess;
+  final VoidCallback onGoToRegister;
   final VoidCallback onBack;
 
   @override
@@ -22,6 +25,8 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordController = TextEditingController();
   bool _obscurePassword = true;
   bool _rememberMe = true;
+  bool _isLoading = false;
+  String? _errorMessage;
 
   @override
   void dispose() {
@@ -30,14 +35,27 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
-    final raw = _emailController.text.trim();
-    final namePart = raw.contains('@') ? raw.split('@').first : raw;
-    final displayName = namePart.isEmpty
-        ? 'Friend'
-        : namePart[0].toUpperCase() + namePart.substring(1);
-    widget.onLoginSuccess(displayName);
+
+    setState(() {
+      _isLoading = true;
+      _errorMessage = null;
+    });
+
+    final result = await AuthService.login(
+      email: _emailController.text,
+      password: _passwordController.text,
+    );
+
+    if (!mounted) return;
+    setState(() => _isLoading = false);
+
+    if (result.isSuccess && result.user != null) {
+      widget.onLoginSuccess(result.user!.name);
+    } else {
+      setState(() => _errorMessage = result.error ?? 'Login failed.');
+    }
   }
 
   @override
@@ -116,7 +134,25 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 28),
+                  if (_errorMessage != null) ...[
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: AppTheme.coralPink.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Text(
+                        _errorMessage!,
+                        style: const TextStyle(
+                          color: Color(0xFFB52B4A),
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                  ],
                   const Text(
                     'Email',
                     style: TextStyle(
@@ -166,8 +202,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                     validator: (value) {
-                      if (value == null || value.length < 4) {
-                        return 'Password must be at least 4 characters';
+                      if (value == null || value.length < 6) {
+                        return 'Password must be at least 6 characters';
                       }
                       return null;
                     },
@@ -207,64 +243,38 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 18),
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: _submit,
+                      onPressed: _isLoading ? null : _submit,
                       style: ElevatedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 18),
                       ),
-                      child: const Text('Sign In'),
+                      child: _isLoading
+                          ? const SizedBox(
+                              width: 22,
+                              height: 22,
+                              child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
+                            )
+                          : const Text('Sign In'),
                     ),
-                  ),
-                  const SizedBox(height: 24),
-                  Row(
-                    children: [
-                      Expanded(child: Divider(color: Colors.grey.shade300)),
-                      const Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 12),
-                        child: Text(
-                          'or continue with',
-                          style: TextStyle(color: Color(0xFF7B7F94), fontSize: 13),
-                        ),
-                      ),
-                      Expanded(child: Divider(color: Colors.grey.shade300)),
-                    ],
                   ),
                   const SizedBox(height: 16),
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: () => widget.onLoginSuccess('Friend'),
-                          icon: const Icon(Icons.g_mobiledata_rounded, size: 26),
-                          label: const Text('Google'),
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: AppTheme.deepNavy,
-                            backgroundColor: Colors.white,
-                            side: const BorderSide(color: Color(0xFFEDE2D8)),
-                            padding: const EdgeInsets.symmetric(vertical: 14),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                          ),
-                        ),
+                      const Text(
+                        'New to LaughLub?',
+                        style: TextStyle(color: Color(0xFF5C6078)),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: () => widget.onLoginSuccess('Guest'),
-                          icon: const Icon(Icons.person_outline_rounded, size: 20),
-                          label: const Text('Guest'),
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: AppTheme.deepNavy,
-                            backgroundColor: Colors.white,
-                            side: const BorderSide(color: Color(0xFFEDE2D8)),
-                            padding: const EdgeInsets.symmetric(vertical: 14),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
-                            ),
+                      TextButton(
+                        onPressed: widget.onGoToRegister,
+                        child: const Text(
+                          'Create Account',
+                          style: TextStyle(
+                            color: AppTheme.mintTeal,
+                            fontWeight: FontWeight.w800,
                           ),
                         ),
                       ),
