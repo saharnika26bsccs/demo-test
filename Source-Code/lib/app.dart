@@ -11,6 +11,7 @@ import 'screens/laughter_yoga_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/reminder_screen.dart';
+import 'screens/share_cards_screen.dart';
 import 'screens/streak_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'services/auth_service.dart';
@@ -32,6 +33,7 @@ enum _AppStage {
   reminder,
   streak,
   yoga,
+  shareCards,
 }
 
 class LaughLubApp extends StatefulWidget {
@@ -139,6 +141,7 @@ class _LaughLubAppState extends State<LaughLubApp> {
           onOpenReminder: () => setState(() => _stage = _AppStage.reminder),
           onOpenStreak: () => setState(() => _stage = _AppStage.streak),
           onOpenYoga: () => setState(() => _stage = _AppStage.yoga),
+          onOpenShareCards: () => setState(() => _stage = _AppStage.shareCards),
           onLogout: _logout,
         );
       case _AppStage.reminder:
@@ -151,6 +154,10 @@ class _LaughLubAppState extends State<LaughLubApp> {
         );
       case _AppStage.yoga:
         body = LaughterYogaScreen(
+          onBack: () => setState(() => _stage = _AppStage.home),
+        );
+      case _AppStage.shareCards:
+        body = ShareCardsScreen(
           onBack: () => setState(() => _stage = _AppStage.home),
         );
       case _AppStage.dailyJoke:
