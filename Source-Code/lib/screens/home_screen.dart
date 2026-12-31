@@ -10,6 +10,7 @@ class HomeScreen extends StatefulWidget {
     required this.selectedInterests,
     required this.onEditInterests,
     required this.onOpenDailyJoke,
+    required this.onOpenFunnyStories,
     required this.onLogout,
   });
 
@@ -17,6 +18,7 @@ class HomeScreen extends StatefulWidget {
   final List<String> selectedInterests;
   final VoidCallback onEditInterests;
   final VoidCallback onOpenDailyJoke;
+  final VoidCallback onOpenFunnyStories;
   final VoidCallback onLogout;
 
   @override
@@ -342,11 +344,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     onTap: widget.onOpenDailyJoke,
                   ),
                   _ActivityCard(
-                    title: 'Breathe Calm',
-                    subtitle: '4-4-4 rhythm',
-                    icon: Icons.air_rounded,
+                    title: 'Funny Stories',
+                    subtitle: 'Short reads',
+                    icon: Icons.menu_book_rounded,
                     color: AppTheme.skyBlue,
-                    onTap: () => _showMessage(context, 'Inhale 4s, hold 4s, exhale 4s.'),
+                    onTap: widget.onOpenFunnyStories,
                   ),
                   _ActivityCard(
                     title: 'Gratitude Note',
