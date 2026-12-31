@@ -7,6 +7,7 @@ import 'screens/for_you_screen.dart';
 import 'screens/funny_stories_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/interests_screen.dart';
+import 'screens/laughter_yoga_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/reminder_screen.dart';
@@ -30,6 +31,7 @@ enum _AppStage {
   forYou,
   reminder,
   streak,
+  yoga,
 }
 
 class LaughLubApp extends StatefulWidget {
@@ -136,6 +138,7 @@ class _LaughLubAppState extends State<LaughLubApp> {
           onOpenForYou: () => setState(() => _stage = _AppStage.forYou),
           onOpenReminder: () => setState(() => _stage = _AppStage.reminder),
           onOpenStreak: () => setState(() => _stage = _AppStage.streak),
+          onOpenYoga: () => setState(() => _stage = _AppStage.yoga),
           onLogout: _logout,
         );
       case _AppStage.reminder:
@@ -144,6 +147,10 @@ class _LaughLubAppState extends State<LaughLubApp> {
         );
       case _AppStage.streak:
         body = StreakScreen(
+          onBack: () => setState(() => _stage = _AppStage.home),
+        );
+      case _AppStage.yoga:
+        body = LaughterYogaScreen(
           onBack: () => setState(() => _stage = _AppStage.home),
         );
       case _AppStage.dailyJoke:

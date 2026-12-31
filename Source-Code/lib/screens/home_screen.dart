@@ -16,6 +16,7 @@ class HomeScreen extends StatefulWidget {
     required this.onOpenForYou,
     required this.onOpenReminder,
     required this.onOpenStreak,
+    required this.onOpenYoga,
     required this.onLogout,
   });
 
@@ -29,6 +30,7 @@ class HomeScreen extends StatefulWidget {
   final VoidCallback onOpenForYou;
   final VoidCallback onOpenReminder;
   final VoidCallback onOpenStreak;
+  final VoidCallback onOpenYoga;
   final VoidCallback onLogout;
 
   @override
@@ -397,6 +399,51 @@ class _HomeScreenState extends State<HomeScreen> {
                     onTap: widget.onOpenComedyClips,
                   ),
                 ],
+              ),
+              const SizedBox(height: 16),
+              InkWell(
+                borderRadius: BorderRadius.circular(24),
+                onTap: widget.onOpenYoga,
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [AppTheme.mintTeal, AppTheme.skyBlue],
+                    ),
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: const Row(
+                    children: [
+                      Icon(Icons.self_improvement_rounded, color: Colors.white, size: 36),
+                      SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Laughter Yoga',
+                              style: TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w900,
+                                color: Colors.white,
+                              ),
+                            ),
+                            Text(
+                              'Breathing, guided laughs & relaxation',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(Icons.arrow_forward_rounded, color: Colors.white),
+                    ],
+                  ),
+                ),
               ),
             ],
           ),
