@@ -18,6 +18,7 @@ class HomeScreen extends StatefulWidget {
     required this.onOpenStreak,
     required this.onOpenYoga,
     required this.onOpenShareCards,
+    required this.onOpenFavourites,
     required this.onLogout,
   });
 
@@ -33,6 +34,7 @@ class HomeScreen extends StatefulWidget {
   final VoidCallback onOpenStreak;
   final VoidCallback onOpenYoga;
   final VoidCallback onOpenShareCards;
+  final VoidCallback onOpenFavourites;
   final VoidCallback onLogout;
 
   @override
@@ -478,6 +480,51 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             Text(
                               'Create & share joke and quote cards',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(Icons.arrow_forward_rounded, color: Colors.white),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              InkWell(
+                borderRadius: BorderRadius.circular(24),
+                onTap: widget.onOpenFavourites,
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [AppTheme.sunnyYellow, AppTheme.coralPink],
+                    ),
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: const Row(
+                    children: [
+                      Icon(Icons.favorite_rounded, color: Colors.white, size: 34),
+                      SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Favourites Collection',
+                              style: TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.w900,
+                                color: Colors.white,
+                              ),
+                            ),
+                            Text(
+                              'Saved joke & quote cards to share',
                               style: TextStyle(
                                 fontSize: 12,
                                 color: Colors.white,

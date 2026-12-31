@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'screens/comedy_clips_screen.dart';
 import 'screens/comics_screen.dart';
 import 'screens/daily_joke_screen.dart';
+import 'screens/favourites_screen.dart';
 import 'screens/for_you_screen.dart';
 import 'screens/funny_stories_screen.dart';
 import 'screens/home_screen.dart';
@@ -34,6 +35,7 @@ enum _AppStage {
   streak,
   yoga,
   shareCards,
+  favourites,
 }
 
 class LaughLubApp extends StatefulWidget {
@@ -142,6 +144,7 @@ class _LaughLubAppState extends State<LaughLubApp> {
           onOpenStreak: () => setState(() => _stage = _AppStage.streak),
           onOpenYoga: () => setState(() => _stage = _AppStage.yoga),
           onOpenShareCards: () => setState(() => _stage = _AppStage.shareCards),
+          onOpenFavourites: () => setState(() => _stage = _AppStage.favourites),
           onLogout: _logout,
         );
       case _AppStage.reminder:
@@ -158,6 +161,10 @@ class _LaughLubAppState extends State<LaughLubApp> {
         );
       case _AppStage.shareCards:
         body = ShareCardsScreen(
+          onBack: () => setState(() => _stage = _AppStage.home),
+        );
+      case _AppStage.favourites:
+        body = FavouritesScreen(
           onBack: () => setState(() => _stage = _AppStage.home),
         );
       case _AppStage.dailyJoke:
